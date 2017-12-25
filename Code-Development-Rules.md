@@ -27,7 +27,7 @@ When checking for array presence, it is better to use sizeof() to verify that yo
 
 `if (isset($users)) {`
 
-This could should be re-written as follows to check that we have elements, not just whether an variable is defined.
+This could should be re-written as follows to check that we have elements, not just whether an variable is defined, not that this does mean the array should be predefined.
 
 `if (sizeof($users) > 0) {`
 
