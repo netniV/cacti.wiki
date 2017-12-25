@@ -130,3 +130,20 @@ git diff -p 1c0dd0e75d8b6d234eecc63acb68280c9bae0d06^ 1c0dd0e75d8b6d234eecc63acb
 git apply diff.patch
 ```
 If you are going to have many patch files, it is worth naming them using a convention that keeps them unique.
+
+## Creating a pull request on the cacti repo
+Once you have committed and published all the changes that you need to make for your issue/fix/enhancement, you will need to let the cacti group know that these changes are available.  To do this, you can browse to your code and then click on pull request
+
+![cacti - create pull request 1](https://user-images.githubusercontent.com/9052188/34330046-d9b81280-e90d-11e7-92ae-0a29d36a1253.png)
+
+This will then switch you automatically over to the cacti repo, create a pull request and fill in details as much as possible.  You will then have the opportunity to edit the title and enter a description.  It would be wise to put as much detail as possible, and if you referring back to a previous issue, place a link to that too.
+
+![cacti - create pull request 2](https://user-images.githubusercontent.com/9052188/34330054-2985c078-e90e-11e7-87f7-54b053b173bf.png)
+
+After you have entered the details above, double check the changes that follow and make sure you have no conflicts again.  It is normal to have conflicts here if you have no been updating your local repo with the changes from the upstream (cacti) repo.  If not, everything will look OK.
+
+![cacti - create pull request 3](https://user-images.githubusercontent.com/9052188/34330077-629b529c-e90e-11e7-80df-1ec7cb4dd5a1.png)
+
+If you are positive that you have everything in order, click Create Pull Request and this will be submitted to the cacti repo. Once the developers there have reviewed your changes they will either suggest some alterations or they will successfully commit your code in.
+
+Once your code has been pulled in, you should see an option to safely delete the branch that you created at the bottom of the pull request.  Clicking this will remove the repo from public view (though you can later revert this if you wish to).  
