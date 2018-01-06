@@ -22,6 +22,7 @@ yum install -y screen
 ### Install screen
 zypper install screen
 
+***
 # Cacti
 ## Permission Updates
 Update the source folders so that the website can write to the resources/scripts/rra/cache folders.  The scripts folder should be marked as not readable after installation to prevent script modification.
