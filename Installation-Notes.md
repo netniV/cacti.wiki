@@ -60,6 +60,20 @@ echo "_ssh_user_     ALL=(ALL)     ALL" > /etc/sudoers.d/_ssh_user_
 
 _Note:_ Do *NOT* use a filename with a fullstop in it as sudo will ignore these by default
 
+### Install Apache, SQL and PHP
+CentOS 7:
+```
+yum install -y httpd mariadb-server mariadb php php-mysql php-xml php-mbstring php-gd php-cli php-common php-pdo
+systemctl enable mariadb
+systemctl start mariadb
+mysql_secure_installation 
+systemctl enable httpd
+systemctl restart httpd
+```
+
+CentOS 6:
+Package selection may be overkill but to ensure they are definitely installed.
+
 ***
 ## openSUSE
 ### Enable SSH
