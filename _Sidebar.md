@@ -5,11 +5,11 @@
 
   OS | Version
   --- | ---
-  &nbsp; | [Common Items](https://github.com/netniV/cacti/wiki/Testing-Environment:-Before-You-start)
-  CentOS | [Version 6](https://github.com/netniv/cacti/wiki/_new#centos-6)
-  &nbsp; | Version 7
-  [FreeBSD](https://github.com/netniV/cacti/wiki/Testing-Environment:-FreeBSD) | Version 10.4
-  &nbsp; | Version 11.1
-  [OpenSUSE Leaf](https://github.com/netniV/cacti/wiki/Testing-Environment:-openSUSE) | Version 42.3
-  Ubuntu | Version 17.10
+  [Common Items](https://github.com/netniV/cacti/wiki/Testing-Environment:-Before-You-start) | 
+  CentOS | [v 6](https://github.com/netniv/cacti/wiki/_new#centos-6)
+  &nbsp; | v 7
+  [FreeBSD](https://github.com/netniV/cacti/wiki/Testing-Environment:-FreeBSD) | v 10.4
+  &nbsp; | v 11.1
+  [OpenSUSE Leaf](https://github.com/netniV/cacti/wiki/Testing-Environment:-openSUSE) | v 42.3
+  Ubuntu | v 17.10
 
