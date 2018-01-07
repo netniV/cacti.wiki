@@ -51,8 +51,11 @@ yum install -y screen
 ```
 useradd _ssh_user_
 passwd _ssh_user_
-echo "_ssh_user_     ALL=(ALL)     ALL" > /etc/sudoers.d/_ssh_user_.sudo
+echo "_ssh_user_     ALL=(ALL)     ALL" > /etc/sudoers.d/_ssh_user_
 ```
+
+_Note:_ Do *NOT* use a filename with a fullstop in it as sudo will ignore these by default
+
 ***
 ## openSUSE
 ### Enable SSH
