@@ -50,7 +50,7 @@ Package selection may be overkill but to ensure they are definitely installed.
 
 CentOS 7:
 ```
-yum install -y httpd mariadb-server mariadb php php-mysql php-xml php-mbstring php-gd php-cli php-common php-pdo
+yum install -y httpd mod_ssl openssl mariadb-server mariadb php php-mysql php-xml php-mbstring php-gd php-cli php-common php-pdo
 systemctl enable mariadb
 systemctl start mariadb
 mysql_secure_installation 
@@ -60,13 +60,45 @@ systemctl restart httpd
 
 CentOS 6:
 ```
-yum install -y httpd mysql mysql-server php php-mysql php-xml php-mbstring php-cli php-common php-pdo php-gd
+yum install -y httpd mod_sql openssl mysql mysql-server php php-mysql php-xml php-mbstring php-cli php-common php-pdo php-gd
 chkconfig httpd on
 chkconfig mysqld on
 service mysqld start
 mysql_secure_installation
 service httpd restart
 ```
+
+### Enable HTTPS
+CentOS 6:
+```
+openssl genrsa -out /etc/pki/tls/private/ca.key 2048 
+openssl req -new -key /etc/pki/tls/private/ca.key -out /etc/pki/tls/private/ca.csr
+openssl x509 -req -days 365 -in /etc/pki/tls/private/ca.csr -signkey /etc/pki/tls/private/ca.key -out /etc/pki/tls/certs/ca.crt
+```
+
+```
+echo "<VirtualHost *:443>
+        SSLEngine on
+        SSLCertificateFile /etc/pki/tls/certs/ca.crt
+        SSLCertificateKeyFile /etc/pki/tls/private/ca.key
+        <Directory /var/www/html/cacti>
+        AllowOverride All
+        </Directory>
+        DocumentRoot /var/www/html/cacti
+        ServerName _cacti_host_
+</VirtualHost>" > /etc/httpd/conf.d/cacti.conf
+```
+
+### Install cacti
+Run the following as `_ssh_user_`
+```
+sudo mkdir /var/www/html/cacti
+sudo chown _ssh_user_:apache /var/www/html/cacti
+cd /var/www/html/cacti
+git clone https://github.com/cacti/cacti/ /var/www/html/cacti/
+git checkout release/_cacti_version_ 
+```
+
 ***
 ## FreeBSD
 ### Configure network
