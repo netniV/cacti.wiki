@@ -1,4 +1,126 @@
-Installing HTTPD/MariaDB/PHP on CentOS 7
+# CentOS 6
+```
+yum install -y httpd mysql mysql-server php php-mysql php-xml php-mbstring php-cli php-common php-pdo php-
+gd
+Loaded plugins: fastestmirror, security
+Setting up Install Process
+Loading mirror speeds from cached hostfile
+ * base: mirror.netw.io
+ * extras: mirror.netw.io
+ * updates: mirror.vorboss.net
+Resolving Dependencies
+--> Running transaction check
+---> Package httpd.x86_64 0:2.2.15-60.el6.centos.6 will be installed
+--> Processing Dependency: httpd-tools = 2.2.15-60.el6.centos.6 for package: httpd-2.2.15-60.el6.centos.6.x86_64
+---> Package mysql.x86_64 0:5.1.73-8.el6_8 will be installed
+---> Package mysql-server.x86_64 0:5.1.73-8.el6_8 will be installed
+--> Processing Dependency: perl-DBD-MySQL for package: mysql-server-5.1.73-8.el6_8.x86_64
+---> Package php.x86_64 0:5.3.3-49.el6 will be installed
+---> Package php-cli.x86_64 0:5.3.3-49.el6 will be installed
+---> Package php-common.x86_64 0:5.3.3-49.el6 will be installed
+---> Package php-gd.x86_64 0:5.3.3-49.el6 will be installed
+---> Package php-mbstring.x86_64 0:5.3.3-49.el6 will be installed
+---> Package php-mysql.x86_64 0:5.3.3-49.el6 will be installed
+---> Package php-pdo.x86_64 0:5.3.3-49.el6 will be installed
+---> Package php-xml.x86_64 0:5.3.3-49.el6 will be installed
+--> Running transaction check
+---> Package httpd-tools.x86_64 0:2.2.15-59.el6.centos will be updated
+---> Package httpd-tools.x86_64 0:2.2.15-60.el6.centos.6 will be an update
+---> Package perl-DBD-MySQL.x86_64 0:4.013-3.el6 will be installed
+--> Finished Dependency Resolution
+
+Dependencies Resolved 
+
+================================================================================================================================
+ Package                         Arch                    Version                                 Repository                Size
+================================================================================================================================
+Installing:
+ httpd                           x86_64                  2.2.15-60.el6.centos.6                  updates                  836 k
+ mysql                           x86_64                  5.1.73-8.el6_8                          base                     895 k
+ mysql-server                    x86_64                  5.1.73-8.el6_8                          base                     8.6 M
+ php                             x86_64                  5.3.3-49.el6                            base                     1.1 M
+ php-cli                         x86_64                  5.3.3-49.el6                            base                     2.2 M
+ php-common                      x86_64                  5.3.3-49.el6                            base                     530 k
+ php-gd                          x86_64                  5.3.3-49.el6                            base                     111 k
+ php-mbstring                    x86_64                  5.3.3-49.el6                            base                     460 k
+ php-mysql                       x86_64                  5.3.3-49.el6                            base                      86 k
+ php-pdo                         x86_64                  5.3.3-49.el6                            base                      80 k
+ php-xml                         x86_64                  5.3.3-49.el6                            base                     108 k
+Installing for dependencies:
+ perl-DBD-MySQL                  x86_64                  4.013-3.el6                             base                     134 k
+Updating for dependencies:
+ httpd-tools                     x86_64                  2.2.15-60.el6.centos.6                  updates                   80 k
+
+Transaction Summary   
+================================================================================================================================
+Install      12 Package(s)
+Upgrade       1 Package(s)
+
+Total download size: 15 M
+Downloading Packages: 
+(1/13): httpd-2.2.15-60.el6.centos.6.x86_64.rpm                                                          | 836 kB     00:00
+(2/13): httpd-tools-2.2.15-60.el6.centos.6.x86_64.rpm                                                    |  80 kB     00:00
+(3/13): mysql-5.1.73-8.el6_8.x86_64.rpm                                                                  | 895 kB     00:00
+(4/13): mysql-server-5.1.73-8.el6_8.x86_64.rpm                                                           | 8.6 MB     00:00
+(5/13): perl-DBD-MySQL-4.013-3.el6.x86_64.rpm                                                            | 134 kB     00:00
+(6/13): php-5.3.3-49.el6.x86_64.rpm                                                                      | 1.1 MB     00:00
+(7/13): php-cli-5.3.3-49.el6.x86_64.rpm                                                                  | 2.2 MB     00:00
+(8/13): php-common-5.3.3-49.el6.x86_64.rpm                                                               | 530 kB     00:00
+(9/13): php-gd-5.3.3-49.el6.x86_64.rpm                                                                   | 111 kB     00:00
+(10/13): php-mbstring-5.3.3-49.el6.x86_64.rpm                                                            | 460 kB     00:00
+(11/13): php-mysql-5.3.3-49.el6.x86_64.rpm                                                               |  86 kB     00:00
+(12/13): php-pdo-5.3.3-49.el6.x86_64.rpm                                                                 |  80 kB     00:00
+(13/13): php-xml-5.3.3-49.el6.x86_64.rpm                                                                 | 108 kB     00:00
+--------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                           8.1 MB/s |  15 MB     00:01
+Running rpm_check_debug
+Running Transaction Test
+Transaction Test Succeeded
+Running Transaction   
+  Installing : php-common-5.3.3-49.el6.x86_64                                                                              1/14
+  Installing : php-pdo-5.3.3-49.el6.x86_64                                                                                 2/14
+  Installing : php-cli-5.3.3-49.el6.x86_64                                                                                 3/14
+  Installing : mysql-5.1.73-8.el6_8.x86_64                                                                                 4/14
+  Installing : perl-DBD-MySQL-4.013-3.el6.x86_64                                                                           5/14
+  Updating   : httpd-tools-2.2.15-60.el6.centos.6.x86_64                                                                   6/14
+  Installing : httpd-2.2.15-60.el6.centos.6.x86_64                                                                         7/14
+  Installing : php-5.3.3-49.el6.x86_64                                                                                     8/14
+  Installing : mysql-server-5.1.73-8.el6_8.x86_64                                                                          9/14
+  Installing : php-mysql-5.3.3-49.el6.x86_64                                                                              10/14
+  Installing : php-mbstring-5.3.3-49.el6.x86_64                                                                           11/14
+  Installing : php-xml-5.3.3-49.el6.x86_64                                                                                12/14
+  Installing : php-gd-5.3.3-49.el6.x86_64                                                                                 13/14
+  Cleanup    : httpd-tools-2.2.15-59.el6.centos.x86_64                                                                    14/14
+  Verifying  : php-mbstring-5.3.3-49.el6.x86_64                                                                            1/14
+  Verifying  : php-pdo-5.3.3-49.el6.x86_64                                                                                 2/14
+  Verifying  : httpd-tools-2.2.15-60.el6.centos.6.x86_64                                                                   3/14
+  Verifying  : perl-DBD-MySQL-4.013-3.el6.x86_64                                                                           4/14
+  Verifying  : php-mysql-5.3.3-49.el6.x86_64                                                                               5/14
+  Verifying  : mysql-server-5.1.73-8.el6_8.x86_64                                                                          6/14
+  Verifying  : php-xml-5.3.3-49.el6.x86_64                                                                                 7/14
+  Verifying  : php-5.3.3-49.el6.x86_64                                                                                     8/14
+  Verifying  : php-cli-5.3.3-49.el6.x86_64                                                                                 9/14
+  Verifying  : httpd-2.2.15-60.el6.centos.6.x86_64                                                                        10/14
+  Verifying  : php-gd-5.3.3-49.el6.x86_64                                                                                 11/14
+  Verifying  : mysql-5.1.73-8.el6_8.x86_64                                                                                12/14
+  Verifying  : php-common-5.3.3-49.el6.x86_64                                                                             13/14
+  Verifying  : httpd-tools-2.2.15-59.el6.centos.x86_64                                                                    14/14
+
+Installed:
+  httpd.x86_64 0:2.2.15-60.el6.centos.6      mysql.x86_64 0:5.1.73-8.el6_8           mysql-server.x86_64 0:5.1.73-8.el6_8
+  php.x86_64 0:5.3.3-49.el6                  php-cli.x86_64 0:5.3.3-49.el6           php-common.x86_64 0:5.3.3-49.el6
+  php-gd.x86_64 0:5.3.3-49.el6               php-mbstring.x86_64 0:5.3.3-49.el6      php-mysql.x86_64 0:5.3.3-49.el6
+  php-pdo.x86_64 0:5.3.3-49.el6              php-xml.x86_64 0:5.3.3-49.el6
+
+Dependency Installed: 
+  perl-DBD-MySQL.x86_64 0:4.013-3.el6
+
+Dependency Updated:   
+  httpd-tools.x86_64 0:2.2.15-60.el6.centos.6
+
+Complete!
+```
+# CentOS 7
 ```
 # yum install -y httpd mariadb-server mariadb php php-mysql php-xml php-mbstring php-gd php-cli php-common php-pdo
 Loaded plugins: fastestmirror
