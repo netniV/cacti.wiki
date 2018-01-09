@@ -9,7 +9,10 @@ For more information use:
 ```
 esxcli vm process list
 ```
-
+## Reload VM config
+```
+vim-cmd vmsvc/reload _vm_id_
+```
 ## Snapshot management
 ```
 vim-cmd vmsvc/snapshot.get _vm_id_
