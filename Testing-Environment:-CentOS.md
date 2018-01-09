@@ -46,7 +46,11 @@ echo "<VirtualHost *:443>
         ServerName _cacti_host_
 </VirtualHost>" > /etc/httpd/conf.d/cacti.conf
 ```
-
+### Enable through firewall
+```
+iptables -A INPUT -p tcp -m tcp --dport 80 -j ACCEPT
+iptables -A INPUT -p tcp -m tcp --dport 443 -j ACCEPT
+```
 ## Install Cacti
 ### Download Cacti
 Run the following as `_ssh_user_`
