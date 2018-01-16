@@ -147,3 +147,15 @@ After you have entered the details above, double check the changes that follow a
 If you are positive that you have everything in order, click Create Pull Request and this will be submitted to the cacti repo. Once the developers there have reviewed your changes they will either suggest some alterations or they will successfully commit your code in.
 
 Once your code has been pulled in, you should see an option to safely delete the branch that you created at the bottom of the pull request.  Clicking this will remove the repo from public view (though you can later revert this if you wish to).  
+
+## Alternative to setting upstream on push
+If you do not want to keep setting the origin on the initial push in the long format, you can shorten this by using the following:
+
+```
+git config --global push.default current
+```
+
+Once that has been done, all future pushes to the origin source can be achieved using:
+```
+git push -u
+```
