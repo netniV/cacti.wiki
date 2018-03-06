@@ -60,8 +60,8 @@ echo "<VirtualHost *:443>
 ```
 ### Enable through firewall
 ```
-iptables -A INPUT -p tcp -m tcp --dport 80 -j ACCEPT
-iptables -A INPUT -p tcp -m tcp --dport 443 -j ACCEPT
+iptables -I INPUT 1 -p tcp -m tcp --dport 80 -j ACCEPT
+iptables -I INPUT 1 -p tcp -m tcp --dport 443 -j ACCEPT
 ```
 ## Install Cacti
 ### Download Cacti
