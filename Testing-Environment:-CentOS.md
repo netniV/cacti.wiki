@@ -22,7 +22,7 @@ Create the `authorized_keys` file with the appropriate SSH keys
 mkdir -p ~/.ssh
 touch ~/.ssh/authorized_keys
 chmod 700 ~/.ssh
-chmod 600 ~/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
 ```
 
 If you have predefined keys you wish to insert, simply edit the `~/.ssh/authorized_keys` file
@@ -97,7 +97,7 @@ Create the `authorized_keys` file with the appropriate SSH keys
 mkdir -p ~/.ssh
 touch ~/.ssh/authorized_keys
 chmod 700 ~/.ssh
-chmod 600 ~/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
 ```
 
 If you have predefined keys you wish to insert, simply edit the `~/.ssh/authorized_keys` file
