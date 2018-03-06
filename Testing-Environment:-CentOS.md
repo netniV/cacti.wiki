@@ -27,6 +27,15 @@ chmod 600 ~/.ssh/authorized_keys
 
 If you have predefined keys you wish to insert, simply edit the `~/.ssh/authorized_keys` file
 
+### Install Cerbot for LetsEncrypt
+This will enable the automatic renewal of SSL certificates
+
+```
+wget https://dl.eff.org/certbot-auto
+chmod a+x certbot-auto
+./certbot-auto certonly
+```
+
 ### Install Apache, SQL and PHP
 Package selection may be overkill but to ensure they are definitely installed.
 
@@ -101,6 +110,12 @@ chmod 600 ~/.ssh/authorized_keys
 ```
 
 If you have predefined keys you wish to insert, simply edit the `~/.ssh/authorized_keys` file
+
+### Insert CertBot (Lets Encrypt)
+
+```
+yum install -y certbot
+```
 
 ### Install Apache, SQL and PHP
 Package selection may be overkill but to ensure they are definitely installed.
