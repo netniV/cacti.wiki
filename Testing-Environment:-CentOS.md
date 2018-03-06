@@ -15,6 +15,18 @@ echo "_ssh_user_     ALL=(ALL)     ALL" > /etc/sudoers.d/_ssh_user_
 ```
 _Note:_ Do *NOT* use a filename with a fullstop in it as sudo will ignore these by default
 
+### Enable SSH login via keys
+Create the `authorized_keys` file with the appropriate SSH keys
+
+```
+mkdir -p ~/.ssh
+touch ~/.ssh/authorized_keys
+chmod 700 ~/.ssh
+chmod 600 ~/authorized_keys
+```
+
+If you have predefined keys you wish to insert, simply edit the `~/.ssh/authorized_keys` file
+
 ### Install Apache, SQL and PHP
 Package selection may be overkill but to ensure they are definitely installed.
 
@@ -77,6 +89,18 @@ echo "_ssh_user_     ALL=(ALL)     ALL" > /etc/sudoers.d/_ssh_user_
 ```
 
 _Note:_ Do *NOT* use a filename with a fullstop in it as sudo will ignore these by default
+
+### Enable SSH login via keys
+Create the `authorized_keys` file with the appropriate SSH keys
+
+```
+mkdir -p ~/.ssh
+touch ~/.ssh/authorized_keys
+chmod 700 ~/.ssh
+chmod 600 ~/authorized_keys
+```
+
+If you have predefined keys you wish to insert, simply edit the `~/.ssh/authorized_keys` file
 
 ### Install Apache, SQL and PHP
 Package selection may be overkill but to ensure they are definitely installed.
