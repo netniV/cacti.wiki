@@ -27,15 +27,6 @@ chmod 600 ~/.ssh/authorized_keys
 
 If you have predefined keys you wish to insert, simply edit the `~/.ssh/authorized_keys` file
 
-### Install Cerbot for LetsEncrypt
-This will enable the automatic renewal of SSL certificates
-
-```
-wget https://dl.eff.org/certbot-auto
-chmod a+x certbot-auto
-./certbot-auto certonly
-```
-
 ### Install Apache, SQL and PHP
 Package selection may be overkill but to ensure they are definitely installed.
 
@@ -46,23 +37,64 @@ chkconfig mysqld on
 service mysqld start
 mysql_secure_installation
 service httpd restart
+mkdir -p /var/log/cacti
 ```
 
 ### Enable HTTPS
 ```
-openssl genrsa -out /etc/pki/tls/private/ca.key 2048 
-openssl req -new -key /etc/pki/tls/private/ca.key -out /etc/pki/tls/private/ca.csr
-openssl x509 -req -days 365 -in /etc/pki/tls/private/ca.csr -signkey /etc/pki/tls/private/ca.key -out /etc/pki/tls/certs/ca.crt
+openssl req -new -sha256 -nodes -out _cacti_host_.csr -newkey rsa:2048 -keyout _cacti_host_.key -config <(
+cat <<-EOF
+[req]
+default_bits = 2048
+prompt = no
+default_md = sha256
+req_extensions = req_ext
+distinguished_name = dn
+
+[dn]
+C = GB
+ST = Alive
+L = The World
+O = netniV
+OU = CentOS6
+emailAddress = netniv@hotmail.com
+CN = centos6.netniv.com
+
+[req_ext]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = develop._cacti_host_
+DNS.2 = feature._cacti_host_
+EOF
+)
+openssl x509 -req -days 1825 -in _cacti_host_.csr -signkey _cacti_host_.key -out _cacti_host_.crt
 ```
 
 ```
-echo "<VirtualHost *:443>
+echo "NameVirtualHost *:443
+NamevirtualHost *:80
+SSLStrictSNIVHostCheck on
+
+<VirtualHost *:443>
+        ErrorLog /var/log/cacti/_cacti_host_-error.log
+        TransferLog /var/log/cacti/_cacti_host_-access.log
+        CustomLog /var/log/cacti/_cacti_host_-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+
         SSLEngine on
-        SSLCertificateFile /etc/pki/tls/certs/ca.crt
-        SSLCertificateKeyFile /etc/pki/tls/private/ca.key
+        SSLProtocol all -SSLv2 -SSLv3
+        SSLCipherSuite DEFAULT:!EXP:!SSLv2:!DES:!IDEA:!SEED:+3DES
+        SSLCertificateFile /etc/pki/tls/cacti/_cacti_host_.crt
+        SSLCertificateKeyFile /etc/pki/tls/cacti/_cacti_host_.key
+
+        <Files ~ "\.(cgi|shtml|phtml|php3?)$">
+                SSLOptions +StdEnvVars
+        </Files>
+
         <Directory /var/www/html/cacti>
-        AllowOverride All
+                AllowOverride All
         </Directory>
+
         DocumentRoot /var/www/html/cacti
         ServerName _cacti_host_
 </VirtualHost>" > /etc/httpd/conf.d/cacti.conf
@@ -112,12 +144,6 @@ chmod 600 ~/.ssh/authorized_keys
 
 If you have predefined keys you wish to insert, simply edit the `~/.ssh/authorized_keys` file
 
-### Insert CertBot (Lets Encrypt)
-
-```
-yum install -y certbot
-```
-
 ### Install Apache, SQL and PHP
 Package selection may be overkill but to ensure they are definitely installed.
 
@@ -128,4 +154,63 @@ systemctl start mariadb
 mysql_secure_installation 
 systemctl enable httpd
 systemctl restart httpd
+```
+
+### Enable HTTPS
+openssl req -new -sha256 -nodes -out _cacti_host_.csr -newkey rsa:2048 -keyout _cacti_host_.key -config <(
+cat <<-EOF
+[req]
+default_bits = 2048
+prompt = no
+default_md = sha256
+req_extensions = req_ext
+distinguished_name = dn
+
+[dn]
+C = GB
+ST = Alive
+L = The World
+O = netniV
+OU = CentOS6
+emailAddress = netniv@hotmail.com
+CN = centos6.netniv.com
+
+[req_ext]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = develop._cacti_host_
+DNS.2 = feature._cacti_host_
+EOF
+)
+openssl x509 -req -days 1825 -in _cacti_host_.csr -signkey _cacti_host_.key -out _cacti_host_.crt
+```
+
+```
+echo "NameVirtualHost *:443
+NamevirtualHost *:80
+SSLStrictSNIVHostCheck on
+
+<VirtualHost *:443>
+        ErrorLog /var/log/cacti/_cacti_host_-error.log
+        TransferLog /var/log/cacti/_cacti_host_-access.log
+        CustomLog /var/log/cacti/_cacti_host_-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+
+        SSLEngine on
+        SSLProtocol all -SSLv2 -SSLv3
+        SSLCipherSuite DEFAULT:!EXP:!SSLv2:!DES:!IDEA:!SEED:+3DES
+        SSLCertificateFile /etc/pki/tls/cacti/_cacti_host_.crt
+        SSLCertificateKeyFile /etc/pki/tls/cacti/_cacti_host_.key
+
+        <Files ~ "\.(cgi|shtml|phtml|php3?)$">
+                SSLOptions +StdEnvVars
+        </Files>
+
+        <Directory /var/www/html/cacti>
+                AllowOverride All
+        </Directory>
+
+        DocumentRoot /var/www/html/cacti
+        ServerName _cacti_host_
+</VirtualHost>" > /etc/httpd/conf.d/cacti.conf
 ```
