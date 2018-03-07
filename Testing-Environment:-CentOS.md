@@ -72,7 +72,7 @@ L = The World
 O = netniV
 OU = CentOS6
 emailAddress = netniv@hotmail.com
-CN = centos6.netniv.com
+CN = _cacti_host_
 
 [req_ext]
 subjectAltName = @alt_names
