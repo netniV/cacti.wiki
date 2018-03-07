@@ -56,6 +56,9 @@ cd /var/www/html/cacti/feature && git checkout feature-1.2.x
 
 ### Enable HTTPS
 ```
+mkdir -p /etc/pki/tls/cacti/
+cd /etc/pki/tls/cacti/
+
 openssl req -new -sha256 -nodes -out _cacti_host_.csr -newkey rsa:2048 -keyout _cacti_host_.key -config <(
 cat <<-EOF
 [req]
