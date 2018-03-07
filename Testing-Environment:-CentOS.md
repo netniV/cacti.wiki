@@ -40,6 +40,20 @@ service httpd restart
 mkdir -p /var/log/cacti
 ```
 
+### Clone Cacti
+Run the following as `_ssh_user_`
+```
+sudo mkdir -p /var/www/html/cacti/site /var/www/html/cacti/develop /var/www/html/cacti/feature
+sudo chown -Rv _ssh_user_:apache /var/www/html/cacti
+cd /var/www/html/cacti
+git clone https://github.com/cacti/cacti/ site
+git clone https://github.com/cacti/cacti/ develop
+git clone https://github.com/cacti/cacti/ feature
+cd /var/www/html/cacti/site/ && git checkout release/_cacti_version_ 
+cd /var/www/html/cacti/develop && git checkout develop
+cd /var/www/html/cacti/feature && git checkout feature-1.2.x
+```
+
 ### Enable HTTPS
 ```
 openssl req -new -sha256 -nodes -out _cacti_host_.csr -newkey rsa:2048 -keyout _cacti_host_.key -config <(
@@ -77,9 +91,9 @@ NamevirtualHost *:80
 SSLStrictSNIVHostCheck on
 
 <VirtualHost *:443>
-        ErrorLog /var/log/cacti/_cacti_host_-error.log
-        TransferLog /var/log/cacti/_cacti_host_-access.log
-        CustomLog /var/log/cacti/_cacti_host_-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+        ErrorLog /var/log/cacti/site-error.log
+        TransferLog /var/log/cacti/site-access.log
+        CustomLog /var/log/cacti/site/site-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
 
         SSLEngine on
         SSLProtocol all -SSLv2 -SSLv3
@@ -97,23 +111,58 @@ SSLStrictSNIVHostCheck on
 
         DocumentRoot /var/www/html/cacti
         ServerName _cacti_host_
-</VirtualHost>" > /etc/httpd/conf.d/cacti.conf
+</VirtualHost>
+<VirtualHost *:443>
+        ErrorLog /var/log/cacti/develop-error.log
+        TransferLog /var/log/cacti/site/develop-access.log
+        CustomLog /var/log/cacti/site/develop-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+
+        SSLEngine on
+        SSLProtocol all -SSLv2 -SSLv3
+        SSLCipherSuite DEFAULT:!EXP:!SSLv2:!DES:!IDEA:!SEED:+3DES
+        SSLCertificateFile /etc/pki/tls/cacti/_cacti_host_.crt
+        SSLCertificateKeyFile /etc/pki/tls/cacti/_cacti_host_.key
+
+        <Files ~ "\.(cgi|shtml|phtml|php3?)$">
+                SSLOptions +StdEnvVars
+        </Files>
+
+        <Directory /var/www/html/cacti>
+                AllowOverride All
+        </Directory>
+
+        DocumentRoot /var/www/html/cacti
+        ServerName _cacti_host_
+</VirtualHost>
+<VirtualHost *:443>
+        ErrorLog /var/log/cacti/feature-error.log
+        TransferLog /var/log/cacti/site/feature-access.log
+        CustomLog /var/log/cacti/site/feature-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+
+        SSLEngine on
+        SSLProtocol all -SSLv2 -SSLv3
+        SSLCipherSuite DEFAULT:!EXP:!SSLv2:!DES:!IDEA:!SEED:+3DES
+        SSLCertificateFile /etc/pki/tls/cacti/_cacti_host_.crt
+        SSLCertificateKeyFile /etc/pki/tls/cacti/_cacti_host_.key
+
+        <Files ~ "\.(cgi|shtml|phtml|php3?)$">
+                SSLOptions +StdEnvVars
+        </Files>
+
+        <Directory /var/www/html/cacti>
+                AllowOverride All
+        </Directory>
+
+        DocumentRoot /var/www/html/cacti
+        ServerName _cacti_host_
+</VirtualHost>
+" > /etc/httpd/conf.d/cacti.conf
 ```
 ### Enable through firewall
 ```
 iptables -I INPUT 1 -p tcp -m tcp --dport 80 -j ACCEPT
 iptables -I INPUT 1 -p tcp -m tcp --dport 443 -j ACCEPT
 service iptables save
-```
-## Install Cacti
-### Download Cacti
-Run the following as `_ssh_user_`
-```
-sudo mkdir /var/www/html/cacti
-sudo chown _ssh_user_:apache /var/www/html/cacti
-cd /var/www/html/cacti
-git clone https://github.com/cacti/cacti/ /var/www/html/cacti/
-git checkout release/_cacti_version_ 
 ```
 
 ***
