@@ -36,6 +36,7 @@ chkconfig httpd on
 chkconfig mysqld on
 ```
 
+## Website basics
 ### Create some required directories
 ```
 mkdir -p /var/log/cacti /var/www/html/cacti/site /var/www/html/cacti/develop /var//www/html/cacti/feature /etc/pki/tls/cacti/
@@ -45,16 +46,27 @@ sudo chown -Rv _ssh_user_:apache /var/www/html/cacti
 ### Clone Cacti
 Run the following as `_ssh_user_`
 ```
+sudo su - _ssh_user_
 cd /var/www/html/cacti
-git clone https://github.com/cacti/cacti/ site
-git clone https://github.com/cacti/cacti/ develop
-git clone https://github.com/cacti/cacti/ feature
-cd /var/www/html/cacti/site/ && git checkout release/_cacti_version_ 
-cd /var/www/html/cacti/develop && git checkout develop
-cd /var/www/html/cacti/feature && git checkout feature-1.2.x
+git clone https://github.com/netniv/cacti/ site
+cd site/
+git remote add upstream https://github.com/cacti/cacti/ && git fetch --all 
+cd ../
+cp -Rv site develop
+cp -Rv site feature
+
+cd /var/www/html/cacti/develop && git branch develop --set-upstream upstream/develop && git checkout develop
+cd /var/www/html/cacti/feature && git branch feature/1.2.x --set-upstream upstream/feature/1.2.x && git checkout feature/1.2.x
 ```
 
-### Enable HTTPS
+### Checkout specific versons
+```
+cd /var/www/html/cacti/site/ && git checkout release/_cacti_version_ 
+cd /var/www/html/cacti/develop && git branch develop --set-upstream upstream/develop && git checkout develop
+cd /var/www/html/cacti/feature && git branch feature/1.2.x --set-upstream upstream/feature/1.2.x && git checkout 
+```
+
+### Create SSL Certificate
 ```
 cd /etc/pki/tls/cacti/
 
@@ -87,6 +99,7 @@ EOF
 openssl x509 -req -days 1825 -in _cacti_host_.csr -signkey _cacti_host_.key -out _cacti_host_.crt
 ```
 
+### Create HTTPD configuation
 ```
 echo "NameVirtualHost *:443
 NamevirtualHost *:80
@@ -167,7 +180,8 @@ iptables -I INPUT 1 -p tcp -m tcp --dport 443 -j ACCEPT
 service iptables save
 ```
 
-### Enable MySQL to handle custom configurations
+## Configuration MySQL
+### Enable custom configurations
 ```
 (echo "" && echo "# Include custom SQL configurations" && echo "includedir /etc/mysql/conf.d/") >> my.cnf
 mkdir -p /etc/mysql/conf.d/
@@ -185,6 +199,43 @@ innodb_write_io_threads=16
 /etc/init.d/mysqld restart
 ```
 
+### Create databases and users
+
+```bash
+cacti_sql=`mktemp -t XXXXXXXXXXXX -u`
+
+echo "use mysql;
+create database if not exists cacti_site; 
+create database if not exists cacti_feature; 
+create database if not exists cacti_develop;
+use cacti_site;
+source /var/www/html/cacti/site/cacti.sql;
+use cacti_feature;
+source /var/www/html/cacti/feature/cacti.sql;
+use cacti_develop;
+source /var/www/html/cacti/develop/cacti.sql;
+" > $cacti_sql;
+
+cacti_pw_site=`mktemp -t XXXXXXXXXXXX -u | sed 's/\/tmp\///'`
+cacti_pw_develop=`mktemp -t XXXXXXXXXXXX -u | sed 's/\/tmp\///'`
+cacti_pw_feature=`mktemp -t XXXXXXXXXXXX -u | sed 's/\/tmp\///'`
+
+echo "
+GRANT ALL PRIVILEGES ON cacti_site.* TO 'cacti_site'@'localhost' IDENTIFIED BY '$cacti_pw_site';
+GRANT ALL PRIVILEGES ON cacti_develop.* TO 'cacti_develop'@'localhost' IDENTIFIED BY '$cacti_pw_develop';
+GRANT ALL PRIVILEGES ON cacti_feature.* TO 'cacti_feature'@'localhost' IDENTIFIED BY '$cacti_pw_feature';
+" >> $cacti_sql
+
+cat /var/www/html/cacti/site/include/config.php.dist | sed "s/^\(\\\$database_default.*=[ ']*\)cacti\([';]*$\)/\1cacti_site\2/g"| sed "s/^\(\\\$database_username.*=[ ']*\)cactiuser\([';]*$\)/\1cacti_site\2/g" | sed "s/^\(\\\$database_password.*=[ ']*\)cactiuser\([';]*$\)/\1$cacti_pw_site\2/g" > /var/www/html/cacti/site/include/config.php
+
+cat /var/www/html/cacti/develop/include/config.php.dist | sed "s/^\(\\\$database_default.*=[ ']*\)cacti\([';]*$\)/\1cacti_develop\2/g"| sed "s/^\(\\\$database_username.*=[ ']*\)cactiuser\([';]*$\)/\1cacti_develop\2/g" | sed "s/^\(\\\$database_password.*=[ ']*\)cactiuser\([';]*$\)/\1$cacti_pw_develop\2/g" > /var/www/html/cacti/develop/include/config.php
+
+cat /var/www/html/cacti/feature/include/config.php.dist | sed "s/^\(\\\$database_default.*=[ ']*\)cacti\([';]*$\)/\1cacti_feature\2/g"| sed "s/^\(\\\$database_username.*=[ ']*\)cactiuser\([';]*$\)/\1cacti_feature\2/g" | sed "s/^\(\\\$database_password.*=[ ']*\)cactiuser\([';]*$\)/\1$cacti_pw_feature\2/g"  > /var/www/html/cacti/feature/include/config.php
+
+mysql -u root -p < $cacti_sql
+mysql -u root -p < /usr/share/mysql/mysql_test_data_timezone.sql;
+
+```
 
 ***
 # CentOS 7
