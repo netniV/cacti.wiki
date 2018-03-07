@@ -71,6 +71,7 @@ echo "<VirtualHost *:443>
 ```
 iptables -I INPUT 1 -p tcp -m tcp --dport 80 -j ACCEPT
 iptables -I INPUT 1 -p tcp -m tcp --dport 443 -j ACCEPT
+service iptables save
 ```
 ## Install Cacti
 ### Download Cacti
