@@ -34,17 +34,17 @@ Package selection may be overkill but to ensure they are definitely installed.
 yum install -y httpd mod_sql openssl mysql mysql-server php php-mysql php-xml php-mbstring php-cli php-common php-pdo php-gd
 chkconfig httpd on
 chkconfig mysqld on
-service mysqld start
-mysql_secure_installation
-service httpd restart
-mkdir -p /var/log/cacti
+```
+
+### Create some required directories
+```
+mkdir -p /var/log/cacti /var/www/html/cacti/site /var/www/html/cacti/develop /var//www/html/cacti/feature /etc/pki/tls/cacti/
+sudo chown -Rv _ssh_user_:apache /var/www/html/cacti
 ```
 
 ### Clone Cacti
 Run the following as `_ssh_user_`
 ```
-sudo mkdir -p /var/www/html/cacti/site /var/www/html/cacti/develop /var/www/html/cacti/feature
-sudo chown -Rv _ssh_user_:apache /var/www/html/cacti
 cd /var/www/html/cacti
 git clone https://github.com/cacti/cacti/ site
 git clone https://github.com/cacti/cacti/ develop
@@ -56,7 +56,6 @@ cd /var/www/html/cacti/feature && git checkout feature-1.2.x
 
 ### Enable HTTPS
 ```
-mkdir -p /etc/pki/tls/cacti/
 cd /etc/pki/tls/cacti/
 
 openssl req -new -sha256 -nodes -out _cacti_host_.csr -newkey rsa:2048 -keyout _cacti_host_.key -config <(
@@ -167,6 +166,25 @@ iptables -I INPUT 1 -p tcp -m tcp --dport 80 -j ACCEPT
 iptables -I INPUT 1 -p tcp -m tcp --dport 443 -j ACCEPT
 service iptables save
 ```
+
+### Enable MySQL to handle custom configurations
+```
+(echo "" && echo "# Include custom SQL configurations" && echo "includedir /etc/mysql/conf.d/") >> my.cnf
+mkdir -p /etc/mysql/conf.d/
+echo "[mysqld]
+max_heap_table_size=98M
+tmp_table_size=64M
+join_buffer_size=64M
+innodb_buffer_pool_size=488M
+innodb_doublewrite=OFF
+innodb_flush_log_at_timeout=3
+innodb_read_io_threads=32
+innodb_write_io_threads=16
+" > /etc/mysql/conf.d/cacti.cnf
+
+/etc/init.d/mysqld restart
+```
+
 
 ***
 # CentOS 7
