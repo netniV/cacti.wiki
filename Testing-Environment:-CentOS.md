@@ -32,6 +32,9 @@ Package selection may be overkill but to ensure they are definitely installed.
 
 ```
 yum install -y httpd mod_sql openssl mysql mysql-server php php-mysql php-xml php-mbstring php-cli php-common php-pdo php-gd
+yum install -y centos-release-SCL && yum install -y php54 php54-php php54-php-gd php54-php-mbstring php54-php-mysqlnd php54-php-snmp php54-php-ldap
+yum install -y net-snmp net-snmp-utils rrdtool
+
 chkconfig httpd on
 chkconfig mysqld on
 ```
@@ -39,8 +42,11 @@ chkconfig mysqld on
 ## Website basics
 ### Create some required directories
 ```
-mkdir -p /var/log/cacti /var/www/html/cacti/site /var/www/html/cacti/develop /var//www/html/cacti/feature /etc/pki/tls/cacti/
-sudo chown -Rv _ssh_user_:apache /var/www/html/cacti
+mkdir -p /var/log/cacti \
+/var/www/html/cacti/site \
+/var/www/html/cacti/develop \
+/var//www/html/cacti/feature \
+/etc/pki/tls/cacti/
 ```
 
 ### Clone Cacti
@@ -57,6 +63,23 @@ cp -Rv site feature
 
 cd /var/www/html/cacti/develop && git branch develop --set-upstream upstream/develop && git checkout develop
 cd /var/www/html/cacti/feature && git branch feature/1.2.x --set-upstream upstream/feature/1.2.x && git checkout feature/1.2.x
+```
+
+### Change default permissions
+Run the following as root
+```
+chown _ssh_user_:apache -Rv /var/www/html/cacti/
+chmod u+rw,g+r,g-w,a+r -Rv /var/www/html/cacti
+chmod u+rw,g+rw,a+r -Rv \
+/var/www/html/cacti/site/log \
+/var/www/html/cacti/feature/log \
+/var/www/html/cacti/develop/log \
+/var/www/html/cacti/site/rra \
+/var/www/html/cacti/feature/rra \
+/var/www/html/cacti/develop/rra \
+/var/www/html/cacti/site/resource/ \
+/var/www/html/cacti/feature/resource/ \
+/var/www/html/cacti/develop/resource/
 ```
 
 ### Checkout specific versons
@@ -183,9 +206,16 @@ service iptables save
 ## Configuration MySQL
 ### Enable custom configurations
 ```
-(echo "" && echo "# Include custom SQL configurations" && echo "includedir /etc/mysql/conf.d/") >> my.cnf
+(echo "" && echo "# Include custom SQL configurations" && echo '!includedir /etc/mysql/conf.d/') >> my.cnf
+rm /var/lib/mysql/ib_logfile{0,1}
+sudo -u mysql mysqld --skip-grant-tables &
+mysql_upgrade
+
 mkdir -p /etc/mysql/conf.d/
 echo "[mysqld]
+character-set-server=utf8mb4
+collation-server=utf8mb4_unicode_ci
+max_allowed_packet=18M
 max_heap_table_size=98M
 tmp_table_size=64M
 join_buffer_size=64M
@@ -194,9 +224,10 @@ innodb_doublewrite=OFF
 innodb_flush_log_at_timeout=3
 innodb_read_io_threads=32
 innodb_write_io_threads=16
+default_time_zone='+00:00'
 " > /etc/mysql/conf.d/cacti.cnf
 
-/etc/init.d/mysqld restart
+service mysqld restart
 ```
 
 ### Create databases and users
@@ -245,11 +276,21 @@ mysql -u root -p < /usr/share/mysql/mysql_test_data_timezone.sql;
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /var/www/html/cacti/site/include/config.php
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /var/www/html/cacti/develop/include/config.php
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /var/www/html/cacti/feature/include/config.php
-sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php.ini
-
-services httpd restart
 ```
 
+### Enable PHP 5.4
+```
+mv /etc/httpd/conf.d/php.conf /etc/httpd/conf.d/php53-php.off
+sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php.ini
+sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /opt/rh/php54/root/etc/php.ini
+service httpd restart
+```
+
+### Enable MySQL 5.7
+```
+wget https://dev.mysql.com/get/mysql57-community-release-el6-11.noarch.rpm
+yum localinstall mysql57-community-release-el6-11.noarch.rpm
+```
 ***
 # CentOS 7
 ## System setup
@@ -291,6 +332,7 @@ systemctl restart httpd
 ```
 
 ### Enable HTTPS
+```
 openssl req -new -sha256 -nodes -out _cacti_host_.csr -newkey rsa:2048 -keyout _cacti_host_.key -config <(
 cat <<-EOF
 [req]
