@@ -8,7 +8,8 @@
   [Common Items](https://github.com/netniV/cacti/wiki/Testing-Environment:-Before-You-start) | 
   CentOS | [v 6](https://github.com/netniV/cacti/wiki/Testing-Environment:-CentOS#centos-6)
   &nbsp; | [v 7](https://github.com/netniV/cacti/wiki/Testing-Environment:-CentOS#centos-7)
-  [FreeBSD](https://github.com/netniV/cacti/wiki/Testing-Environment:-FreeBSD) | v 10.4
+  Fedora | [v 27](https://github.com/netniV/cacti/wiki/Testing-Environment:-Fedora#fedora-27)
+  FreeBSD | [v 10.4](https://github.com/netniV/cacti/wiki/Testing-Environment:-FreeBSD#freebsd-10.4)
   &nbsp; | v 11.1
   [OpenSUSE Leaf](https://github.com/netniV/cacti/wiki/Testing-Environment:-openSUSE) | v 42.3
   Ubuntu | [v 17.10](https://github.com/netniV/cacti/wiki/Testing-Environment:-Ubuntu#ubuntu-17.10)
