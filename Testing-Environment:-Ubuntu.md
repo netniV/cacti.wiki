@@ -4,10 +4,11 @@ It follows the conventions documented in the [Test Environments: Before You Star
 # Ubuntu 17.10
 ## System setup
 ### Configure the network
+In order to configure the network, you may need to use the `nmcli` command or modify /etc/network/interfaces for the `ens` device found in dmesg.
+
 ```
 hostname _ssh_host_
 echo "_ssh_host_" > /etc/hostname
-system-network-config
 apt install -y screen git openssh-server
 useradd _ssh_user_
 passwd _ssh_user_
@@ -137,7 +138,6 @@ openssl x509 -req -days 1825 -in _cacti_host_.csr -signkey _cacti_host_.key -out
 ```
 echo 'NameVirtualHost *:443
 NamevirtualHost *:80
-SSLStrictSNIVHostCheck on
 
 <VirtualHost *:443>
         ErrorLog /var/log/cacti/site-error.log
@@ -282,6 +282,7 @@ mysql -u root -p mysql < /usr/share/mysql/mysql_test_data_timezone.sql;
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/site/include/config.php
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/develop/include/config.php
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/feature/include/config.php
-sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php.ini
+sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.1/apache2/php.ini
+sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.1/cli/php.ini
 service apache2 restart
 ```
