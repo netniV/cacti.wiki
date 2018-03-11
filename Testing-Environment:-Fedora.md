@@ -30,12 +30,13 @@ If you have predefined keys you wish to insert, simply edit the `~/.ssh/authoriz
 Package selection may be overkill but to ensure they are definitely installed.
 
 ```
-yum install -y httpd mod_sql openssl mysql mysql-server php php-mysql php-xml php-mbstring php-cli php-common php-pdo php-gd
-yum install -y centos-release-SCL && yum install -y php54 php54-php php54-php-gd php54-php-mbstring php54-php-mysqlnd php54-php-snmp php54-php-ldap
+yum install -y httpd openssl mariadb mariadb-server php php-xml php-mbstring php-cli php-common php-pdo php-gd
 yum install -y net-snmp net-snmp-utils rrdtool
 
-chkconfig httpd on
-chkconfig mysqld on
+systemctl enable mariadb
+systemctl start mariadb
+systemctl enable httpd
+systemctl start httpd
 ```
 
 ## Website basics
