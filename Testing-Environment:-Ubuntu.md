@@ -48,7 +48,10 @@ If you have predefined keys you wish to insert, simply edit the `~/.ssh/authoriz
 Package selection may be overkill but to ensure they are definitely installed.
 
 ```
-apt install -y php apache2 openssl mysql-server php-mysql php-xml php-ldap php-gmp php-mbstring php-cli php-common php-pdo php-gd php-snmp snmp rrdtool
+apt install -y php apache2 openssl mysql-server \
+php-mysql php-xml php-ldap php-gmp php-mbstring \
+php-cli php-common php-pdo php-gd php-snmp \
+snmp rrdtool
 ```
 
 ## Website basics
@@ -80,7 +83,8 @@ cd /usr/share/cacti/feature && git branch feature/1.2.x --set-upstream upstream/
 ### Change default permissions
 Run the following as root
 ```
-chown _ssh_user_:apache -Rv /usr/share/cacti/
+chown _ssh_user_:_website_user_ -Rv /usr/share/cacti/
+chown -Rv _website_user_:_website_group_ site/resource site/scripts site/log site/cache site/rra
 chmod u+rw,g+r,g-w,a+r -Rv /usr/share/cacti
 chmod u+rw,g+rw,a+r -Rv \
 /usr/share/cacti/site/log \
