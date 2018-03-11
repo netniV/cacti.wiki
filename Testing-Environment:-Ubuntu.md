@@ -48,7 +48,7 @@ If you have predefined keys you wish to insert, simply edit the `~/.ssh/authoriz
 Package selection may be overkill but to ensure they are definitely installed.
 
 ```
-apt install -y php apache2 openssl mysql-server php-mysql php-xml php-mbstring php-cli php-common php-pdo php-gd php-snmp snmp rrdtool
+apt install -y php apache2 openssl mysql-server php-mysql php-xml php-ldap php-gmp php-mbstring php-cli php-common php-pdo php-gd php-snmp snmp rrdtool
 ```
 
 ## Website basics
@@ -206,7 +206,7 @@ NamevirtualHost *:80
         ServerName _cacti_host_
 </VirtualHost>
 ' > /etc/apache2/sites-available/cacti.conf
-a2enmod ssl
+a2enmod ssl ldap gmp
 a2ensite cacti
 ```
 ### Enable through firewall if required
