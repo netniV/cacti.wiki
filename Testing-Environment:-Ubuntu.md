@@ -206,6 +206,7 @@ NamevirtualHost *:80
         ServerName _cacti_host_
 </VirtualHost>
 ' > /etc/apache2/sites-available/cacti.conf
+a2enmod ssl
 a2ensite cacti
 ```
 ### Enable through firewall if required
