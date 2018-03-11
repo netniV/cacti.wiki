@@ -198,9 +198,9 @@ SSLStrictSNIVHostCheck on
 ```
 ### Enable through firewall
 ```
-iptables -I INPUT 1 -p tcp -m tcp --dport 80 -j ACCEPT
-iptables -I INPUT 1 -p tcp -m tcp --dport 443 -j ACCEPT
-service iptables save
+iptables -I IN_FedoraServer_allow 1 -p tcp -m conntrack --dport 80 --ctstate new -j ACCEPT
+iptables -I IN_FedoraServer_allow 1 -p tcp -m conntrack --dport 443 --ctstate new -j ACCEPT
+firewall-cmd --runtime-to-permanent
 ```
 
 ## Configuration MySQL
@@ -222,7 +222,8 @@ innodb_write_io_threads=16
 default_time_zone='+00:00'
 " > /etc/mysql/conf.d/cacti.cnf
 
-service mysqld restart
+systemctl restart mariadb
+mysql_secure_installation
 ```
 
 ### Create databases and users
@@ -263,7 +264,7 @@ cat /usr/share/cacti/develop/include/config.php.dist | sed "s/^\(\\\$database_de
 cat /usr/share/cacti/feature/include/config.php.dist | sed "s/^\(\\\$database_default.*=[ ']*\)cacti\([';]*$\)/\1cacti_feature\2/g"| sed "s/^\(\\\$database_username.*=[ ']*\)cactiuser\([';]*$\)/\1cacti_feature\2/g" | sed "s/^\(\\\$database_password.*=[ ']*\)cactiuser\([';]*$\)/\1$cacti_pw_feature\2/g" > /usr/share/cacti/feature/include/config.php
 
 mysql -u root -p < $cacti_sql
-mysql -u root -p < /usr/share/mysql/mysql_test_data_timezone.sql;
+mysql -u root -p mysql < /usr/share/mariadb/mysql_test_data_timezone.sql;
 
 ```
 ### Set cacti defaults
@@ -273,115 +274,8 @@ sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cact
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/feature/include/config.php
 ```
 
-### Enable PHP 5.4
+### Set Timezones
 ```
-mv /etc/httpd/conf.d/php.conf /etc/httpd/conf.d/php53-php.off
 sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php.ini
-sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /opt/rh/php54/root/etc/php.ini
-service httpd restart
-```
-
-### Enable MySQL 5.7
-```
-wget https://dev.mysql.com/get/mysql57-community-release-el6-11.noarch.rpm
-yum localinstall mysql57-community-release-el6-11.noarch.rpm
-```
-***
-# CentOS 7
-## System setup
-### Configure the network
-```
-hostname _ssh_host_
-echo "_ssh_host_" > /etc/hostname
-nmtui
-yum install -y screen git
-useradd _ssh_user_
-passwd _ssh_user_
-echo "_ssh_user_     ALL=(ALL)     ALL" > /etc/sudoers.d/_ssh_user_
-```
-
-_Note:_ Do *NOT* use a filename with a fullstop in it as sudo will ignore these by default
-
-### Enable SSH login via keys
-Create the `authorized_keys` file with the appropriate SSH keys
-
-```
-mkdir -p ~/.ssh
-touch ~/.ssh/authorized_keys
-chmod 700 ~/.ssh
-chmod 600 ~/.ssh/authorized_keys
-```
-
-If you have predefined keys you wish to insert, simply edit the `~/.ssh/authorized_keys` file
-
-### Install Apache, SQL and PHP
-Package selection may be overkill but to ensure they are definitely installed.
-
-```
-yum install -y httpd mod_ssl openssl mariadb-server mariadb php php-mysql php-xml php-mbstring php-gd php-cli php-common php-pdo
-systemctl enable mariadb
-systemctl start mariadb
-mysql_secure_installation 
-systemctl enable httpd
 systemctl restart httpd
-```
-
-### Enable HTTPS
-```
-openssl req -new -sha256 -nodes -out _cacti_host_.csr -newkey rsa:2048 -keyout _cacti_host_.key -config <(
-cat <<-EOF
-[req]
-default_bits = 2048
-prompt = no
-default_md = sha256
-req_extensions = req_ext
-distinguished_name = dn
-
-[dn]
-C = GB
-ST = Alive
-L = The World
-O = netniV
-OU = CentOS6
-emailAddress = netniv@hotmail.com
-CN = centos6.netniv.com
-
-[req_ext]
-subjectAltName = @alt_names
-
-[alt_names]
-DNS.1 = develop._cacti_host_
-DNS.2 = feature._cacti_host_
-EOF
-)
-openssl x509 -req -days 1825 -in _cacti_host_.csr -signkey _cacti_host_.key -out _cacti_host_.crt
-```
-
-```
-echo "NameVirtualHost *:443
-NamevirtualHost *:80
-SSLStrictSNIVHostCheck on
-
-<VirtualHost *:443>
-        ErrorLog /var/log/cacti/_cacti_host_-error.log
-        TransferLog /var/log/cacti/_cacti_host_-access.log
-        CustomLog /var/log/cacti/_cacti_host_-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
-
-        SSLEngine on
-        SSLProtocol all -SSLv2 -SSLv3
-        SSLCipherSuite DEFAULT:!EXP:!SSLv2:!DES:!IDEA:!SEED:+3DES
-        SSLCertificateFile /etc/pki/tls/cacti/_cacti_host_.crt
-        SSLCertificateKeyFile /etc/pki/tls/cacti/_cacti_host_.key
-
-        <Files ~ "\.(cgi|shtml|phtml|php3?)$">
-                SSLOptions +StdEnvVars
-        </Files>
-
-        <Directory /usr/share/cacti>
-                AllowOverride All
-        </Directory>
-
-        DocumentRoot /usr/share/cacti
-        ServerName _cacti_host_
-</VirtualHost>" > /etc/httpd/conf.d/cacti.conf
 ```
