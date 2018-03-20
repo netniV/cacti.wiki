@@ -72,6 +72,9 @@ Run the following as root
 chown _ssh_user_:apache -Rv /usr/share/cacti/
 chmod u+rw,g+r,g-w,a+r -Rv /usr/share/cacti
 chmod u+rw,g+rw,a+r -Rv \
+/usr/share/cacti/site/cache \
+/usr/share/cacti/feature/cache \
+/usr/share/cacti/develop/cache \
 /usr/share/cacti/site/log \
 /usr/share/cacti/feature/log \
 /usr/share/cacti/develop/log \
@@ -80,7 +83,10 @@ chmod u+rw,g+rw,a+r -Rv \
 /usr/share/cacti/develop/rra \
 /usr/share/cacti/site/resource/ \
 /usr/share/cacti/feature/resource/ \
-/usr/share/cacti/develop/resource/
+/usr/share/cacti/develop/resource/ \
+/usr/share/cacti/site/script/ \
+/usr/share/cacti/feature/script/ \
+/usr/share/cacti/develop/script/ 
 ```
 
 ### Checkout specific versons
