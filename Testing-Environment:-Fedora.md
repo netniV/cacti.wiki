@@ -84,9 +84,9 @@ chmod u+rw,g+rw,a+r -Rv \
 /usr/share/cacti/site/resource/ \
 /usr/share/cacti/feature/resource/ \
 /usr/share/cacti/develop/resource/ \
-/usr/share/cacti/site/script/ \
-/usr/share/cacti/feature/script/ \
-/usr/share/cacti/develop/script/ 
+/usr/share/cacti/site/scripts/ \
+/usr/share/cacti/feature/scripts/ \
+/usr/share/cacti/develop/scripts/ 
 ```
 
 ### Checkout specific versons
