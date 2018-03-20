@@ -143,11 +143,16 @@ SSLStrictSNIVHostCheck on
                 SSLOptions +StdEnvVars
         </Files>
 
-        <Directory /usr/share/cacti>
+        <Location />
+                Required all granted
+        </Location>
+
+        <Directory /usr/share/cacti/site>
                 AllowOverride All
+                Required all granted
         </Directory>
 
-        DocumentRoot /usr/share/cacti
+        DocumentRoot /usr/share/cacti/site
         ServerName _cacti_host_
 </VirtualHost>
 <VirtualHost *:443>
@@ -165,11 +170,16 @@ SSLStrictSNIVHostCheck on
                 SSLOptions +StdEnvVars
         </Files>
 
-        <Directory /usr/share/cacti>
+        <Location />
+                Required all granted
+        </Location>
+
+        <Directory /usr/share/cacti/develop>
                 AllowOverride All
+                Required all granted
         </Directory>
 
-        DocumentRoot /usr/share/cacti
+        DocumentRoot /usr/share/cacti/develop
         ServerName _cacti_host_
 </VirtualHost>
 <VirtualHost *:443>
@@ -187,26 +197,30 @@ SSLStrictSNIVHostCheck on
                 SSLOptions +StdEnvVars
         </Files>
 
-        <Directory /usr/share/cacti>
+        <Location />
+                Required all granted
+        </Location>
+
+        <Directory /usr/share/cacti/feature>
                 AllowOverride All
+                Required all granted
         </Directory>
 
-        DocumentRoot /usr/share/cacti
+        DocumentRoot /usr/share/cacti/feature
         ServerName _cacti_host_
 </VirtualHost>
 ' > /etc/httpd/conf.d/cacti.conf
 ```
 ### Enable through firewall
 ```
-iptables -I IN_FedoraServer_allow 1 -p tcp -m conntrack --dport 80 --ctstate new -j ACCEPT
-iptables -I IN_FedoraServer_allow 1 -p tcp -m conntrack --dport 443 --ctstate new -j ACCEPT
-firewall-cmd --runtime-to-permanent
+firewall-cmd --add-service=http --permanent
+firewall-cmd --add-service=https --permanent
+firewall-cmd --reload
 ```
 
 ## Configuration MySQL
 ### Enable custom configurations
 ```
-mkdir -p /etc/mysql/conf.d/
 echo "[mysqld]
 character-set-server=utf8mb4
 collation-server=utf8mb4_unicode_ci
@@ -220,7 +234,7 @@ innodb_flush_log_at_timeout=3
 innodb_read_io_threads=32
 innodb_write_io_threads=16
 default_time_zone='+00:00'
-" > /etc/mysql/conf.d/cacti.cnf
+" > /etc/my.cnf.d/cacti.cnf
 
 systemctl restart mariadb
 mysql_secure_installation
