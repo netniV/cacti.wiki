@@ -300,3 +300,13 @@ sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cact
 sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php.ini
 systemctl restart httpd
 ```
+
+### Create poller cron
+```
+echo 'MAILTO=root
+* * * * * www-data php --define suhosin.memory_limit=512M /usr/share/cacti/site/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/poller-site.log' > /etc/cron.d/cacti-site
+echo 'MAILTO=root
+* * * * * www-data php --define suhosin.memory_limit=512M /usr/share/cacti/develop/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/poller-develop.log' > /etc/cron.d/cacti-develop
+echo 'MAILTO=root
+* * * * * www-data php --define suhosin.memory_limit=512M /usr/share/cacti/feature/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/poller-feature.log' > /etc/cron.d/cacti-feature
+```
