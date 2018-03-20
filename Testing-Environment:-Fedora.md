@@ -30,13 +30,14 @@ If you have predefined keys you wish to insert, simply edit the `~/.ssh/authoriz
 Package selection may be overkill but to ensure they are definitely installed.
 
 ```
-yum install -y httpd openssl mariadb mariadb-server php php-xml php-mbstring php-cli php-common php-pdo php-gd
+yum install -y httpd openssl mariadb mariadb-server php php-xml php-mbstring php-cli php-common php-pdo php-gd php-process
 yum install -y net-snmp net-snmp-utils rrdtool
 
+systemctl restart php-fpm
 systemctl enable mariadb
-systemctl start mariadb
+systemctl restart mariadb
 systemctl enable httpd
-systemctl start httpd
+systemctl restart httpd
 ```
 
 ## Website basics
