@@ -49,3 +49,11 @@ This comes about because the appropriate libraries are not installed to allow de
 ### configure: error: Cannot find MySQL headers.  Use --with-mysql= to specify non-default path.
 
 This comes about because the MySQL headers are not installed.  This is part of the `libmysqlclient-dev` package which should have been installed during the `apt install` command above.
+
+### /bin/mkdir: cannot create directory '/usr/local/spine': Permission denied
+
+This error usually means that you are attempting to run `make install` as a normal user.  To rectify run the following:
+
+```
+sudo make install
+```
