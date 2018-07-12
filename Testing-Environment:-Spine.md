@@ -2,7 +2,20 @@
 In order to compile spine, you need to have development libraries and headers installed.  This page is currently focused on the ubuntu OS method of compiling spine
 
 ```
-sudo apt install net-snmp* help2man libsnmp-dev libmysqlclient-dev make libtool autoconf -y
+sudo apt install -y net-snmp* help2man libsnmp-dev make libtool autoconf 
+```
+
+You will also need to install the appropriate database libraries/headers.  For MySQL this would be:
+```
+sudo apt install -y libmysqlclient-dev 
+```
+For MariaDB this would be:
+```
+sudo apt install -y libmariadb-dev-compat
+```
+
+When all libraries have been installed, complete the bootstrap process:
+```
 ./bootstrap
 ```
 
