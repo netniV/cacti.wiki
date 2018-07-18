@@ -13,6 +13,7 @@
   FreeBSD | [v 10.4](https://github.com/netniV/cacti/wiki/Testing-Environment:-FreeBSD#freebsd-10.4)
   &nbsp; | v 11.1
   [OpenSUSE Leaf](https://github.com/netniV/cacti/wiki/Testing-Environment:-openSUSE) | v 42.3
-  Ubuntu | [v 17.10](https://github.com/netniV/cacti/wiki/Testing-Environment:-Ubuntu#ubuntu-17.10)
+  Ubuntu | [v 18.04](https://github.com/netniV/cacti/wiki/Testing-Environment:-Ubuntu#ubuntu-18.04)
+  &nbsp; | [v 17.10](https://github.com/netniV/cacti/wiki/Testing-Environment:-Ubuntu#ubuntu-17.10)
   &nbsp; | [v 16.04](https://github.com/netniV/cacti/wiki/Testing-Environment:-Ubuntu#ubuntu-16.04)
 
