@@ -1,6 +1,7 @@
 - [Cacti Development Rules](https://github.com/netniV/cacti/wiki/Code-Development-Rules)
 - [Cacti Pull Requests](https://github.com/netniV/cacti/wiki/Creating-Pull-Requests)
 - [VMware Notes](https://github.com/netniV/cacti/wiki/Testing-Host:-VMware)
+- [Lets Encrypt](https://github.com/netniv/cacti/wiki/Creating-LetsEncrypt-Certificates)
 - Testing Enviroments
 
   OS | Version
