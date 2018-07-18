@@ -15,6 +15,13 @@ And further down add
 rocommunity public _poller_address_
 rocommunity6 public _poller_address_
 ```
+Finally, set the system information
+```
+sysLocation   _location_
+sysContact    netniV <netniv@hotmail.com>
+
+sysServices   72
+```
 
 Restart the server
 ```
