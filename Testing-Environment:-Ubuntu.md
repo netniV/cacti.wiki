@@ -148,7 +148,7 @@ NamevirtualHost *:80
 <VirtualHost *:443>
         ErrorLog /var/log/cacti/site-error.log
         TransferLog /var/log/cacti/site-access.log
-        CustomLog /var/log/cacti/site/site-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+        CustomLog /var/log/cacti/site-request.log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
 
         SSLEngine on
         SSLProtocol all -SSLv2 -SSLv3
@@ -170,7 +170,7 @@ NamevirtualHost *:80
 <VirtualHost *:443>
         ErrorLog /var/log/cacti/develop-error.log
         TransferLog /var/log/cacti/develop-access.log
-        CustomLog /var/log/cacti/develop-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+        CustomLog /var/log/cacti/develop-request.log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
 
         SSLEngine on
         SSLProtocol all -SSLv2 -SSLv3
@@ -192,7 +192,7 @@ NamevirtualHost *:80
 <VirtualHost *:443>
         ErrorLog /var/log/cacti/feature-error.log
         TransferLog /var/log/cacti/feature-access.log
-        CustomLog /var/log/cacti/feature-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+        CustomLog /var/log/cacti/feature-request.log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
 
         SSLEngine on
         SSLProtocol all -SSLv2 -SSLv3
@@ -454,7 +454,7 @@ NamevirtualHost *:80
 <VirtualHost *:443>
         ErrorLog /var/log/cacti/site-error.log
         TransferLog /var/log/cacti/site-access.log
-        CustomLog /var/log/cacti/site/site-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+        CustomLog /var/log/cacti/site-request.log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
 
         SSLEngine on
         SSLProtocol all -SSLv2 -SSLv3
@@ -476,7 +476,7 @@ NamevirtualHost *:80
 <VirtualHost *:443>
         ErrorLog /var/log/cacti/develop-error.log
         TransferLog /var/log/cacti/develop-access.log
-        CustomLog /var/log/cacti/develop-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+        CustomLog /var/log/cacti/develop-request.log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
 
         SSLEngine on
         SSLProtocol all -SSLv2 -SSLv3
@@ -498,7 +498,7 @@ NamevirtualHost *:80
 <VirtualHost *:443>
         ErrorLog /var/log/cacti/feature-error.log
         TransferLog /var/log/cacti/feature-access.log
-        CustomLog /var/log/cacti/feature-request_log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+        CustomLog /var/log/cacti/feature-request.log "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
 
         SSLEngine on
         SSLProtocol all -SSLv2 -SSLv3
