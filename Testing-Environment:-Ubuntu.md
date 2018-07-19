@@ -1,4 +1,4 @@
-This page documents the process for installation of Cacti 1.x on Ubuntu Versions 16.04 and 17.10
+This page documents the process for installation of Cacti 1.x on Ubuntu Versions 18.04, 17.10 and 16.04 
 
 It follows the conventions documented in the [Test Environments: Before You Start](https://github.com/netniV/cacti/wiki/Testing-Environment:-Before-You-start)
 
