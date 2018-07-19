@@ -12,7 +12,7 @@ certbot renew
 
 ### Applying Certificate
 ```
-cp /etc/letsencrypt/live/_cacti_host_/fullchain.pem /etc/ssl/cacti/_cacti_host_.crt
-cp /etc/letsencrypt/live/_cacti_host_/privkey.pem /etc/ssl/cacti/_cacti_host_.key
+ln -s /etc/letsencrypt/live/_cacti_host_/fullchain.pem /etc/ssl/cacti/_cacti_host_.crt
+ln -s /etc/letsencrypt/live/_cacti_host_/privkey.pem /etc/ssl/cacti/_cacti_host_.key
 systemctl reload apache2
 ```
