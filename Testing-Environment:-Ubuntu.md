@@ -2,6 +2,7 @@ This page documents the process for installation of Cacti 1.x on Ubuntu Versions
 
 It follows the conventions documented in the [Test Environments: Before You Start](https://github.com/netniV/cacti/wiki/Testing-Environment:-Before-You-start)
 
+___
 # Ubuntu 18.04
 ## System setup
 ### Configure the network
@@ -320,7 +321,7 @@ Some notes on the above are:
   ```
   apt install -y moreutils
   ```
-
+___
 # Ubuntu 17.10
 ## System setup
 ### Configure the network
