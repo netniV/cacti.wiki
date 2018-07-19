@@ -289,6 +289,8 @@ mysql -u root -p < $cacti_sql
 mysql -u root -p mysql < /usr/share/mysql/mysql_test_data_timezone.sql;
 
 ```
+
+## Finalise Cacti Setup
 ### Set cacti defaults
 Make the default url path be the root and set the PHP timezone.
 
@@ -299,6 +301,12 @@ sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cact
 sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.2/apache2/php.ini
 sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.2/cli/php.ini
 systemctl restart apache2
+```
+### Enable the Cacti Poller
+```
+echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/site/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/site-poller.log" > /etc/cron.d/cacti-site
+echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/develop/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/develop-poller.log" > /etc/cron.d/cacti-develop
+echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/feature/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/feature-poller.log" > /etc/cron.d/cacti-feature
 ```
 
 # Ubuntu 17.10
@@ -585,6 +593,7 @@ mysql -u root -p < $cacti_sql
 mysql -u root -p mysql < /usr/share/mysql/mysql_test_data_timezone.sql;
 
 ```
+## Finalise Cacti Setup
 ### Set cacti defaults
 Make the default url path be the root and set the PHP timezone.
 
@@ -592,7 +601,13 @@ Make the default url path be the root and set the PHP timezone.
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/site/include/config.php
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/develop/include/config.php
 sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/feature/include/config.php
-sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.1/apache2/php.ini
-sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.1/cli/php.ini
-service apache2 restart
+sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.2/apache2/php.ini
+sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.2/cli/php.ini
+systemctl restart apache2
+```
+### Enable the Cacti Poller
+```
+echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/site/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/site-poller.log" > /etc/cron.d/cacti-site
+echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/develop/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/develop-poller.log" > /etc/cron.d/cacti-develop
+echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/feature/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/feature-poller.log" > /etc/cron.d/cacti-feature
 ```
