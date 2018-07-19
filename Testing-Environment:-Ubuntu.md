@@ -304,10 +304,22 @@ systemctl restart apache2
 ```
 ### Enable the Cacti Poller
 ```
-echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/site/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/site-poller.log" > /etc/cron.d/cacti-site
-echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/develop/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/develop-poller.log" > /etc/cron.d/cacti-develop
-echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/feature/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/feature-poller.log" > /etc/cron.d/cacti-feature
+echo "* * * * * _website_user_ /usr/bin/php --define suhosin.memory_limit=512M /usr/share/cacti/site/poller.php 2>&1 | if [ -f /usr/bin/ts ] ; then ts \"\\%Y-\\%m-\\%d \\%H:\\%M:\\%.S\" ; else cat ; fi >> /usr/share/cacti/site/log/poller.log" > /etc/cron.d/cacti-site
+echo "* * * * * _website_user_ /usr/bin/php --define suhosin.memory_limit=512M /usr/share/cacti/develop/poller.php 2>&1 | if [ -f /usr/bin/ts ] ; then ts \"\\%Y-\\%m-\\%d \\%H:\\%M:\\%.S\" ; else cat ; fi >> /usr/share/cacti/develop/log/poller.log" > /etc/cron.d/cacti-develop
+echo "* * * * * _website_user_ /usr/bin/php --define suhosin.memory_limit=512M /usr/share/cacti/feature/poller.php 2>&1 | if [ -f /usr/bin/ts ] ; then ts \"\\%Y-\\%m-\\%d \\%H:\\%M:\\%.S\" ; else cat ; fi >> /usr/share/cacti/feature/log/poller.log" > /etc/cron.d/cacti-feature
 ```
+Some notes on the above are:
+- Ensure any percentage signs are escaped with a backslash as cron will by default assume a new line when seeing a percentage sign resulting in errors such as
+
+  ```
+  /bin/sh: 1: Syntax error: Unterminated quoted string
+  ```
+
+- To utilise the timestamp mechanisms, you must install `moreutils` to have /usr/bin/ts
+
+  ```
+  apt install -y moreutils
+  ```
 
 # Ubuntu 17.10
 ## System setup
@@ -607,7 +619,19 @@ systemctl restart apache2
 ```
 ### Enable the Cacti Poller
 ```
-echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/site/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/site-poller.log" > /etc/cron.d/cacti-site
-echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/develop/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/develop-poller.log" > /etc/cron.d/cacti-develop
-echo "* * * * * _website_user_ php --define suhosin.memory_limit=512M /usr/share/cacti/feature/poller.php 2>&1 >/dev/null | if [ -f /usr/bin/ts ] ; then ts ; else tee ; fi >> /var/log/cacti/feature-poller.log" > /etc/cron.d/cacti-feature
+echo "* * * * * _website_user_ /usr/bin/php --define suhosin.memory_limit=512M /usr/share/cacti/site/poller.php 2>&1 | if [ -f /usr/bin/ts ] ; then ts \"\\%Y-\\%m-\\%d \\%H:\\%M:\\%.S\" ; else cat ; fi >> /usr/share/cacti/site/log/poller.log" > /etc/cron.d/cacti-site
+echo "* * * * * _website_user_ /usr/bin/php --define suhosin.memory_limit=512M /usr/share/cacti/develop/poller.php 2>&1 | if [ -f /usr/bin/ts ] ; then ts \"\\%Y-\\%m-\\%d \\%H:\\%M:\\%.S\" ; else cat ; fi >> /usr/share/cacti/develop/log/poller.log" > /etc/cron.d/cacti-develop
+echo "* * * * * _website_user_ /usr/bin/php --define suhosin.memory_limit=512M /usr/share/cacti/feature/poller.php 2>&1 | if [ -f /usr/bin/ts ] ; then ts \"\\%Y-\\%m-\\%d \\%H:\\%M:\\%.S\" ; else cat ; fi >> /usr/share/cacti/feature/log/poller.log" > /etc/cron.d/cacti-feature
 ```
+Some notes on the above are:
+- Ensure any percentage signs are escaped with a backslash as cron will by default assume a new line when seeing a percentage sign resulting in errors such as
+
+  ```
+  /bin/sh: 1: Syntax error: Unterminated quoted string
+  ```
+
+- To utilise the timestamp mechanisms, you must install `moreutils` to have /usr/bin/ts
+
+  ```
+  apt install -y moreutils
+  ```
