@@ -1,6 +1,9 @@
 # Compiling and Installing Spine
 In order to compile spine, you need to have development libraries and headers installed.  This page is currently focused on the ubuntu OS method of compiling spine
 
+## Pre-Compile Library installation
+
+### Ubuntu
 ```
 sudo apt install -y net-snmp* help2man libsnmp-dev make libtool autoconf 
 ```
@@ -14,6 +17,12 @@ For MariaDB this would be:
 sudo apt install -y libmariadb-dev-compat
 ```
 
+### CentOS 7
+```
+sudo yum install automake libtool openssl-devel help2man mysql-devel net-snmp net-snmp-utils make net-snmp-libs net-snmp-agent-libs net-snmp-devel
+```
+
+## Compiling
 When all libraries have been installed, complete the bootstrap process:
 ```
 ./bootstrap
@@ -53,7 +62,7 @@ This error is seen if the `autoconf` tool is not properly installed on the syste
 
 ### configure.ac:83: error: possibly undefined macro: AC_PROG_LIBTOOL
 
-This error is seen if the `libtool` library has not been installed.  Again it should have been installed during the `apt install` command above.
+This error is seen if the `libtool` library has not been installed.  Again it should have been installed during the installations above.
 
 ### configure: error: C compiler cannot create executables
 
@@ -61,7 +70,7 @@ This comes about because the appropriate libraries are not installed to allow de
 
 ### configure: error: Cannot find MySQL headers.  Use --with-mysql= to specify non-default path.
 
-This comes about because the MySQL headers are not installed.  This is part of the `libmysqlclient-dev` package which should have been installed during the `apt install` command above.
+This comes about because the MySQL headers are not installed.  This is part of the database packages which should have been installed during the installation above.
 
 ### /bin/mkdir: cannot create directory '/usr/local/spine': Permission denied
 
