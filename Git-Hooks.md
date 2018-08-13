@@ -1,7 +1,11 @@
-# Git Hooks
+# Info
 This page is all about the hooks that I utilise within my `git` development cycle.  At the moment, one important hook is used and copied to each of my cloned repositories to help reduce the possibility of committing bad code.  Whilst it does not prevent runtime errors due to bad or missing values, it does prevent catastrophic failures due to syntax problems.
 
 In order to utilise this script, you will need the `node-acorn` package installed that provides the `acorn` command used by the JavaScript checker.
+
+<hr>
+
+# pre-commit
 
 ```bash
 #!/bin/bash
