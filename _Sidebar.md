@@ -3,6 +3,7 @@
 - [VMware Notes](https://github.com/netniV/cacti/wiki/Testing-Host:-VMware)
 - [SNMP Server](https://github.com/netniv/cacti/wiki/Installing-SNMP-Server)
 - [Lets Encrypt](https://github.com/netniv/cacti/wiki/Creating-LetsEncrypt-Certificates)
+- [Git Hooks](https://github.com/netniV/cacti/wiki/Git-Hooks)
 - Testing Enviroments
 
   OS | Version
