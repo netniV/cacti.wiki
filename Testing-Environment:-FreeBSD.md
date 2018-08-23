@@ -79,8 +79,8 @@ Package selection may be overkill but to ensure they are definitely installed.
 ```console
 pkg install -y mod_php56 apache24 mysql57-server \
 php56-mysql php56-mysqli php56-xml php56-ldap php56-gmp php56-mbstring \
-php56-pdo php56-pdo_mysql php56-gd php56-snmp \
-rrdtool
+php56-pdo php56-pdo_mysql php56-gd php56-snmp php56-session php56-zlib \
+php56-simplexml rrdtool
 ```
 
 Set system flags in /etc/rc.conf
@@ -101,7 +101,7 @@ cp /usr/local/etc/php.ini-production /usr/local/etc/php.ini
 ```
 
 Enable bootloading of required modules for Apache
-```
+```console
 echo 'accf_http_load="YES"' >> /boot/loader.conf
 echo 'accf_data_load="YES"' >> /boot/loader.conf
 kldload accf_http
@@ -119,7 +119,7 @@ service mysql-server start
 ### Create some required directories
 The following commands are assumed to be running under the BASH shell
 
-```
+```console
 mkdir -p /etc/ssl/cacti/ \
 /var/log/cacti/ \
 /usr/share/cacti/{site,feature,develop} 
@@ -128,7 +128,7 @@ chown -Rv _ssh_user_:_website_user_ /usr/share/cacti/
 
 ### Clone Cacti
 Run the following as `_ssh_user_`
-```
+```console
 sudo su - _ssh_user_
 cd /usr/share/cacti
 git clone https://github.com/netniv/cacti/ site
@@ -144,7 +144,7 @@ cd /usr/share/cacti/feature && git branch develop --set-upstream-to upstream/dev
 
 ### Change default permissions
 Run the following as root
-```
+```console
 chown -Rv www:www \
 /usr/share/cacti/{site,feature,develop}/resource \
 /usr/share/cacti/{site,feature,develop}/scripts \
@@ -160,7 +160,7 @@ chmod -Rv u+rw,g+rw,a+r \
 ```
 
 ### Checkout specific versons
-```
+```console
 cd /usr/share/cacti/site/ && git checkout release/_cacti_version_ 
 cd /usr/share/cacti/develop && git branch develop --set-upstream upstream/develop && git checkout develop
 cd /usr/share/cacti/feature && git branch feature/1.2.x --set-upstream upstream/<branch> && git checkout <branch>
@@ -170,39 +170,15 @@ cd /usr/share/cacti/feature && git branch feature/1.2.x --set-upstream upstream/
 
 ```console
 pkg install py27-acme
-```
+certbot certonly --webroot \
+--webroot-path /usr/share/cacti/site -d _cacti_host_ \
+--webroot-path /usr/share/cacti/feature -d feature._cacti_host_ \
+--webroot-path /usr/share/cacti/develop -d develop._cacti_host_
 
-```
 mkdir -p /etc/ssl/cacti/
 cd /etc/ssl/cacti/
-
-openssl req -new -sha256 -nodes -out _cacti_host_.csr -newkey rsa:2048 -keyout _cacti_host_.key -config <(
-cat <<EOF
-[req]
-default_bits = 2048
-prompt = no
-default_md = sha256
-req_extensions = req_ext
-distinguished_name = dn
-
-[dn]
-C = GB
-ST = Alive
-L = The World
-O = netniV
-OU = IT
-emailAddress = netniv@hotmail.com
-CN = _cacti_host_
-
-[req_ext]
-subjectAltName = @alt_names
-
-[alt_names]
-DNS.1 = develop._cacti_host_
-DNS.2 = feature._cacti_host_
-EOF
-)
-openssl x509 -req -days 1825 -in _cacti_host_.csr -signkey _cacti_host_.key -out _cacti_host_.crt
+ln -s /usr/local/etc/letsencrypt/live/_cacti_host_/cert.pem /etc/ssl/cacti/_cacti_host_.crt
+ln -s /usr/local/etc/letsencrypt/live/_cacti_host_/privkey.pem /etc/ssl/cacti/_cacti_host_.key
 ```
 
 ### Create HTTPD configuation
@@ -300,17 +276,6 @@ service apache24 restart
 systemctl apache24 status
 ```
 
------- CONTINUE FROM HERE ----
-
-### Enable through firewall if required
-This requires the `iptables-persistent` package since 16.04
-```
-iptables -I INPUT 1 -p tcp -m tcp --dport 80 -j ACCEPT
-iptables -I INPUT 1 -p tcp -m tcp --dport 443 -j ACCEPT
-netfilter-persistent save
-netfilter-persistent reload
-```
-
 ## Configuration MySQL
 ### Enable custom configurations
 ```
@@ -370,7 +335,7 @@ cat /usr/share/cacti/develop/include/config.php.dist | sed "s/^\(\\\$database_de
 cat /usr/share/cacti/feature/include/config.php.dist | sed "s/^\(\\\$database_default.*=[ ']*\)cacti\([';]*$\)/\1cacti_feature\2/g"| sed "s/^\(\\\$database_username.*=[ ']*\)cactiuser\([';]*$\)/\1cacti_feature\2/g" | sed "s/^\(\\\$database_password.*=[ ']*\)cactiuser\([';]*$\)/\1$cacti_pw_feature\2/g" > /usr/share/cacti/feature/include/config.php
 
 mysql -u root -p < $cacti_sql
-mysql -u root -p mysql < /usr/share/mysql/mysql_test_data_timezone.sql;
+mysql -u root -p mysql < /usr/local/share/mysql/mysql_test_data_timezone.sql;
 
 ```
 
@@ -379,11 +344,10 @@ mysql -u root -p mysql < /usr/share/mysql/mysql_test_data_timezone.sql;
 Make the default url path be the root and set the PHP timezone.
 
 ```
-sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/site/include/config.php
-sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/develop/include/config.php
-sed -i "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/feature/include/config.php
-sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.2/apache2/php.ini
-sed -i "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/gm" /etc/php/7.2/cli/php.ini
+sed -i '' "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/site/include/config.php
+sed -i '' "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/develop/include/config.php
+sed -i '' "s/^\(\\\$url_path.*=[ ']*\)\/cacti\/\([';]*$\)/\1\/\2/g" /usr/share/cacti/feature/include/config.php
+sed -i '' "s/^[; ]*date\.timezone[ ]*=.*$/date.timezone = Europe\/London/g" /usr/local/etc/php.ini
 systemctl restart apache2
 ```
 ### Enable the Cacti Poller
