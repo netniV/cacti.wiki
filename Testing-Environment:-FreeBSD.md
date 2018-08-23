@@ -31,4 +31,5 @@ ln -s /usr/local/bin/nano /usr/bin/nano
 
 ```console
 cd /usr/ports/security/sudo/ && make install clean
+echo "%operator ALL=(ALL) ALL" > /usr/local/etc/sudoers.d/operator
 ```
