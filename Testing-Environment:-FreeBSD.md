@@ -80,7 +80,7 @@ Package selection may be overkill but to ensure they are definitely installed.
 pkg install -y mod_php56 apache24 mysql57-server \
 php56-mysql php56-mysqli php56-xml php56-ldap php56-gmp php56-mbstring \
 php56-pdo php56-pdo_mysql php56-gd php56-snmp php56-session php56-zlib \
-php56-simplexml rrdtool
+php56-simplexml php56-posix php56-sockets php56-openssl rrdtool
 ```
 
 Set system flags in /etc/rc.conf
