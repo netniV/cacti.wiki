@@ -22,6 +22,11 @@ sudo apt install -y libmariadb-dev-compat
 sudo yum install automake libtool openssl-devel help2man mysql-devel net-snmp net-snmp-utils make net-snmp-libs net-snmp-agent-libs net-snmp-devel
 ```
 
+### FreeBSD 11
+```
+pkg install unix2dos gcc autoconf automake libtool openssl-devel help2man net-snmp
+```
+
 ## Compiling
 When all libraries have been installed, complete the bootstrap process:
 ```
