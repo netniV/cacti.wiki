@@ -10,13 +10,12 @@ In order to utilise this script, you will need the `node-acorn` package installe
 ```bash
 #!/bin/bash
 #
-# This hook script is based on the example hook script supplied as 
-# part of the GIT package and is used to verify what is about to be 
-# committed. Called by "git commit" with no arguments.  The hook 
-# should exit with non-zero status after issuing an appropriate 
-# message if it wants to stop the commit.
+# An example hook script to verify what is about to be committed.
+# Called by "git commit" with no arguments.  The hook should
+# exit with non-zero status after issuing an appropriate message if
+# it wants to stop the commit.
 #
-# To enable this hook, place into a file ".git/hooks/pre-commit".
+# To enable this hook, rename this file to "pre-commit".
 
 if git rev-parse --verify HEAD >/dev/null 2>&1
 then
@@ -65,71 +64,49 @@ if [[ $whitespace != 0 ]]; then
         exit $whitespace;
 fi
 
-# The following uses the git-status summary output to work out 
-# which files are being committed to the repository.  These 
-# may be different to the status at the command prompt if the
-# -a option was used during the git commit command.
-#
-# For example, status before:
-#     git status -s
-#      M include/layout.js
-#      M index.php
-#      D tree.php
-#     ?? cli/version-test.sh
-#
-# status during automatic commit:
-#     git commit -a
-#     M  include/layout.js
-#     M  index.php
-#     D  tree.php
-#     ?? cli/version-test.sh
-#
-# If a file is renamed, then git status will report
-# this by supplying both the original and the new
-# filename on the same line separated by ->
-#
-# M   include/layout.js -> include/code.js
-#
-# This script will automatically chose the right
-# hand name as the file to be verified.
-#
-# Currently only PHP and JavaScript files with the
-# .php and .js extensions will be checked.
-#
-echo "Checking for compile issues..."
+echo "Checking for issues..."
 echo ""
 errored=0
 while IFS= read -r line; do
-        status=${line:0:1}
-        file=${line:3}
-        index=`expr index "$file" " -> "`
-        if [[ $index -gt 0 ]]; then
-                # echo "Index: $index\n";
-                file=${file:$index+3}
-        fi
+	status=${line:0:1}
+	file=${line:3}
+	index=`expr index "$file" " -> "`
+	if [[ $index -gt 0 ]]; then
+		# echo "Index: $index\n";
+		file=${file:$index+3}
+	fi
 
-        basefile=$(basename -- "$file")
-        extension="${basefile##*.}"
+	basefile=$(basename -- "$file")
+	extension="${basefile##*.}"
 
-        # echo Line: "$line"
-        if [[ $status != ' ' && $status != '?' ]]; then
-                if [[ -f $file ]]; then
-                        if [[ $extension == "php" ]]; then
-                                php -l "$file" | grep -iv "no syntax errors detected"
-                                if [[ $? -eq 0 ]]; then
-                                        echo ""
-                                        errored=1
-                                fi
-                        elif [[ $extension == "js" ]]; then
-                                acorn --silent "$file"
-                                if [[ $? -ne 0 ]]; then
-                                        echo "Errors parsing $file";
-                                        echo ""
-                                        errored=1
-                                fi
-                        fi
-                fi
-        fi
+	# echo Line: "$line"
+	if [[ $status != ' ' && $status != '?' ]]; then
+		if [[ -f $file ]]; then
+			if [[ $extension == "php" ]]; then
+				php -l "$file" | grep -iv "no syntax errors detected"
+				if [[ $? -eq 0 ]]; then
+       				        echo ""
+       				        errored=1
+				fi
+			elif [[ $extension == "js" ]]; then
+				acorn --silent "$file"
+				if [[ $? -ne 0 ]]; then
+					echo "Errors parsing $file";
+       				        echo ""
+					errored=1
+				fi
+			elif [[ $extension == "md" ]]; then
+				MDLRC=
+				if [[ -f $GIT_DIR/.mdlrc ]]; then
+					MDLRC=-c .mdlrc
+				fi;
+				mdl $MDLRC "$file"
+				if [[ $? -ne 0 ]]; then
+					errored=1;
+				fi
+			fi
+		fi
+	fi
 done < <(git status -s)
 exit $errored;
 ```
